@@ -67,15 +67,13 @@
       display: flex; align-items: center; justify-content: space-between;
       border-radius: 18px; pointer-events: auto;
     }
-    .brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 850; letter-spacing: .08em; }
-    .brand-mark {
-      width: 32px; height: 32px; display: grid; place-items: center;
-      border-radius: 10px; color: #031018; font-size: .82rem; font-weight: 950;
-      background: linear-gradient(135deg, var(--cyan-soft), var(--cyan));
-      box-shadow: 0 0 24px rgba(0,217,255,.26);
+    .brand { display: inline-flex; align-items: center; flex: 0 0 auto; }
+    .brand-logo {
+      display: block;
+      width: 46px;
+      height: 46px;
+      object-fit: contain;
     }
-    .brand-name { font-size: .96rem; }
-    .brand-name span { color: var(--cyan); }
     .nav-links { display: flex; align-items: center; gap: 27px; color: #b5c4d3; font-size: .88rem; }
     .nav-links a { transition: color .25s ease; }
     .nav-links a:hover, .nav-links a:focus-visible { color: var(--cyan-soft); }
@@ -299,7 +297,6 @@
     }
     @media (max-width: 480px) {
       .container { width: min(calc(100% - 30px), var(--max)); }
-      .brand-name { font-size: .86rem; }
       .hero { min-height: 650px; }
       .hero h1 { font-size: clamp(3.1rem, 16vw, 5rem); }
       .hero-intro { font-size: .94rem; }
@@ -323,8 +320,7 @@
   <nav class="nav" aria-label="Main navigation">
     <div class="container nav-inner glass">
       <a class="brand" href="#home" aria-label="MFTHCPORT home">
-        <span class="brand-mark">M</span>
-        <span class="brand-name">MFTHC<span>PORT</span></span>
+        <img class="brand-logo" src="logo.png" alt="MFTHCPORT logo">
       </a>
       <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
       <div class="nav-links" id="navLinks">
@@ -417,90 +413,4 @@
     </section>
 
     <section class="container" id="community">
-      <div class="community-card glass reveal">
-        <div class="community-copy">
-          <div class="eyebrow">03 / Creative community</div>
-          <h3>BUILDING A SPACE<br>FOR <span class="gradient-text">CREATIVES.</span></h3>
-          <p>FELICE.STD is a graphic design community for aspiring designers to connect, share ideas, and grow together.</p>
-        </div>
-        <a class="secondary-btn" href="https://www.instagram.com/felice.std_/" target="_blank" rel="noopener noreferrer">Visit FELICE.STD ↗</a>
-      </div>
-    </section>
-
-    <section class="container" id="contact">
-      <div class="contact-card reveal">
-        <div>
-          <div class="eyebrow">04 / Contact & collaboration</div>
-          <h2>LET'S CREATE<br><span class="gradient-text">SOMETHING.</span></h2>
-          <p>For commissions, collaborations, or project inquiries, feel free to reach out through Instagram.</p>
-        </div>
-        <div class="contact-actions">
-          <a class="primary-btn" href="https://www.instagram.com/masfaith._/" target="_blank" rel="noopener noreferrer">Get in touch <span>↗</span></a>
-          <span class="contact-note">Instagram · @masfaith._</span>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="container">
-    <span>© 2026 MFTHCPORT · Ahmad Faith Nakhlah Arifin</span>
-    <div class="footer-links">
-      <a href="#home">Back to top ↑</a>
-      <a href="https://www.instagram.com/masfaith._/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
-    </div>
-  </footer>
-
-  <script>
-    const menuBtn = document.getElementById('menuBtn');
-    const navLinks = document.getElementById('navLinks');
-
-    menuBtn.addEventListener('click', () => {
-      const isOpen = navLinks.classList.toggle('open');
-      menuBtn.setAttribute('aria-expanded', String(isOpen));
-      menuBtn.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
-      menuBtn.textContent = isOpen ? '×' : '☰';
-    });
-
-    navLinks.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        navLinks.classList.remove('open');
-        menuBtn.setAttribute('aria-expanded', 'false');
-        menuBtn.setAttribute('aria-label', 'Open navigation');
-        menuBtn.textContent = '☰';
-      });
-    });
-
-    // Make the hero CTA scroll reliably to the discipline cards.
-    const exploreButton = document.querySelector('.hero .primary-btn');
-    const disciplinesSection = document.getElementById('disciplines');
-
-    if (exploreButton && disciplinesSection) {
-      exploreButton.addEventListener('click', (event) => {
-        event.preventDefault();
-        disciplinesSection.scrollIntoView({
-          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-          block: 'start'
-        });
-        if (window.history && window.history.replaceState) {
-          window.history.replaceState(null, '', '#disciplines');
-        }
-      });
-    }
-
-    const revealItems = document.querySelectorAll('.reveal');
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver((entries, obs) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            obs.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
-      revealItems.forEach(item => observer.observe(item));
-    } else {
-      revealItems.forEach(item => item.classList.add('is-visible'));
-    }
-  </script>
-</body>
-</html>
+     
